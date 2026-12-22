@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trizen-daniel.github.io/swia-help/sitemap.xml
