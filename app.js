@@ -6,11 +6,14 @@ const G=[
 ["Add sub page", "하위 페이지 추가", "리포트 대화 상자", "1.a, 1.b처럼 하위 번호로 생성", "#td-opt"],
 ["Angle connection", "코너 연결", "연결 심벌 도구 모음", "선을 90도로 꺾는 심벌", "#conn-symbols"],
 ["Base point", "기준점", "심벌, 스탬프, 템플릿", "배치할 때 마우스에 붙는 점", "#symbol-library"],
+["Based on potential", "전위 기준", "Connection Batch Definition", "접점을 지나도 번호가 같은 선번 규칙", "#line-number"],
+["Based on signal", "신호 기준", "Connection Batch Definition", "접점을 지나면 번호가 바뀌는 선번 규칙", "#line-number"],
 ["Batch edit table", "테이블 편집", "오른쪽 클릭", "여러 심벌을 표로 고치기", "#object-tables"],
 ["Black Box", "블랙박스", "Design", "심벌이 없는 장치를 그리는 박스", "#boxes"],
 ["Branch properties", "분기 속성", "심벌 더블 클릭", "심벌의 태그와 속성을 편집하는 창", "#place-symbol"],
 ["Break point", "끊김점", "연결 심벌 도구 모음", "자동 연결을 끊는 심벌", "#auto-connect"],
 ["Cable core", "케이블 코어", "Connection Definition", "케이블 안의 심선", "#wire-cable"],
+["Cable core", "케이블 심선", "Connection Definition", "케이블을 이루는 한 가닥", "#wire-cable"],
 ["Cable Definition", "케이블 정의", "Design", "여러 가닥을 케이블로 묶기", "#wire-cable"],
 ["Cable List", "케이블 개요", "Reports", "케이블 번호, 모델, 코어 구조를 정리한 표", "#all-reports"],
 ["Cloud Parts Library", "클라우드 부품 라이브러리", "Data Management", "서버에 저장된 부품 데이터", "#cloud-library"],
@@ -57,6 +60,8 @@ const G=[
 ["PLC Box", "PLC 박스", "Design", "PLC를 그리는 박스", "#boxes"],
 ["Plot frame", "도곽", "Page properties", "도면 테두리와 구획", "#frame-library"],
 ["Plot Frame Library", "도곽 라이브러리", "Data Management", "도곽과 표제란을 만드는 곳", "#frame-library"],
+["Potential Definition", "전위 정의", "Design", "전위 이름과 색 지정", "#potential"],
+["Potential Tracking", "전위 추적", "Design", "이어진 전선 경로 표시", "#potential"],
 ["Project Designation Batch-Definition", "프로젝트 지정 일괄 정의", "Design", "기능과 위치를 한꺼번에 지정", "#project-code"],
 ["Project properties", "프로젝트 속성", "프로젝트 오른쪽 클릭", "이름과 작성자 정보를 고치는 창", "#new-project"],
 ["Quantity", "수량", "Symbol 창", "같은 심벌을 등간격으로 배치할 개수", "#batch-place"],
@@ -64,6 +69,7 @@ const G=[
 ["Report template", "리포트 템플릿", "리포트 대화 상자", "표의 열 구성과 양식을 정하는 서식", "#td-opt"],
 ["Reports", "리포트", "상단 탭", "목차, 부품 목록, 단자 다이어그램 등을 자동 생성하는 메뉴", "#all-reports"],
 ["Schematic Templates", "회로도 템플릿", "Design", "회로를 저장하고 다시 쓰는 기능", "#templates"],
+["Schematics Check", "회로도 검사", "Design", "리포트 전에 오류 확인", "#schematics-check"],
 ["Stamp", "스탬프", "Data Management", "도면에 찍는 부품 그림", "#stamp-library"],
 ["Star shaped source", "스타 소스", "Interruption Point Edit", "한 곳에서 여러 곳으로 연결", "#interruption"],
 ["Start page", "시작 페이지 번호", "리포트 대화 상자", "리포트의 첫 페이지 번호", "#td-opt"],
@@ -187,6 +193,16 @@ sim('frame',[rg('c','가로 구획',4,10,8,'칸'),rg('r','세로 구획',2,6,4,'
 
 const psu=(x,y,t)=>`<rect x="${x}" y="${y}" width="150" height="96" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="12 7"/>`+['L','N','+','-'].map((n,i)=>{const cx=x+24+i*34;return`<circle class="dv" cx="${cx}" cy="${y+38}" r="8"/>`+L(`M${cx} ${y+30}V${y+10}`)+T(cx,y+72,n,mid)}).join('')+T(x+75,y-12,t,mid);
 sim('mtdev',[],(v,s)=>{const n=s.n;let o=psu(20,70,'직접 그린 장치');if(n>0)o+=L('M182 118H232','ln on')+`<rect class="dv" x="236" y="78" width="130" height="80" rx="6"/>`+T(301,112,'부품 PS-24-5',mid)+T(301,138,n>1?'그림 연결됨':'그림 저장됨',mid);const gh=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="4 6"/>`+T(x+w/2,y+h/2+6,t,mid+' style="fill:var(--soft)"');if(n<1)o+=gh(236,78,130,80,'부품');if(n<3)o+=gh(430,30,150,96,'도면')+gh(430,170,150,96,'도면');if(n>2)o+=L('M368 118H410','ln on')+psu(430,30,'G1')+psu(430,170,'G2');return[svg(640,290,o)+btns([['1','그림 저장',n===0?'go':''],['2','부품에 연결',n===1?'go':''],['3','도면에 놓기',n===2?'go':''],['0','처음으로']]),['연결점이 있는 장치를 한 번만 그립니다. 그림 저장을 누르십시오.','그림이 파일로 저장되었습니다. 이제 부품에 연결하십시오.','부품에 그림이 연결되었습니다. 도면에 놓아 보십시오.','같은 부품을 쓰는 디바이스마다 그림을 다시 그리지 않고 바로 놓을 수 있습니다.'][n]]},(a,s)=>{a=+a;if(a===0||a<=s.n+1)s.n=a},{n:0});
+
+/* 실습 반영 추가 */
+sim('linerule',[se('r','증분 규칙',['신호 기준','전위 기준'])],v=>{const n=v.r?[1,1,1]:[1,1,2],w=['M90 80H200','M224 80H330','M390 80H500'],p=[145,277,445];
+ const o=w.map((d,i)=>L(d,'ln on')+T(p[i],68,n[i],mid+' style="fill:var(--red)"')).join('')+`<rect class="dv" x="30" y="58" width="60" height="44"/>`+T(60,130,'QF1',mid)+`<circle class="dv" cx="212" cy="80" r="12"/>`+T(212,130,'단자 X1',mid)+L('M330 80H342L382 60M382 80H390')+T(360,130,'접점 S1',mid)+`<rect class="dv" x="500" y="62" width="64" height="36"/>`+T(532,130,'코일 K1',mid);
+ return[svg(600,150,o,'차단기에서 단자, 접점, 코일로 이어지는 전선 번호'),v.r?'단자와 접점을 지나도 모두 1번입니다. 접점 앞뒤의 전선을 번호로 구분할 수 없습니다.':'단자 앞뒤는 똑같이 1번이고, 접점을 지나면 2번으로 바뀝니다.']});
+sim('coiltag',[se('a','주접점의 태그',['-K2','-K1']),se('b','보조 접점의 태그',['-K3','-K1'])],v=>{const t=['-K1',v.a?'-K1':'-K2',v.b?'-K1':'-K3'],N=['코일','주접점','보조 접점'],u=[...new Set(t)];
+ return[tbl(['도면의 심벌','Device tag'],N.map((n,i)=>[n,t[i]]))+row('프로그램이 아는 기기',u.map(k=>sp(k+' ('+N.filter((_,i)=>t[i]===k).join(', ')+')')).join('')),u.length===1?'기기 하나로 묶였습니다. 코일에 부품을 한 번만 선정하면 됩니다.':`아직 서로 다른 기기 ${u.length}개로 처리됩니다.`]});
+sim('potential',[se('p','색을 지정할 상',['L1','L2','L3']),ck('d','전위 지정하기',true)],v=>{const C=['#c0392b','#1c2a4e','#d9730d'];let o='';for(let i=0;i<3;i++){const y=50+i*50,on=v.d&&v.p===i,s=on?` style="stroke:${C[i]};stroke-width:5"`:'';o+=['M60 '+y+'H150','M210 '+y+'H280','M340 '+y+'H410','M434 '+y+'H510'].map(d=>`<path class="ln" d="${d}"${s}/>`).join('')+T(48,y+6,'L'+(i+1),'text-anchor="end"')+`<circle class="dv" cx="422" cy="${y}" r="12"/>`}
+ o+=[[150,'차단기'],[280,'접촉기'],[510,'모터']].map(([x,t])=>`<rect class="dv" x="${x}" y="28" width="60" height="144"/>`+T(x+30,198,t,mid)).join('')+T(422,198,'단자',mid);
+ return[svg(600,212,o,'3상 회로의 전위 색 구분'),v.d?`L${v.p+1}의 색이 차단기, 접촉기, 단자를 지나 모터까지 이어집니다.`:'전위를 지정하지 않아 세 상의 색이 모두 같습니다.']});
 
 /* 공통 동작 */
 $$('.pick').forEach(p=>p.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;p.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));p.querySelectorAll('[data-q]').forEach(x=>x.hidden=x.dataset.q!==b.dataset.p)}));
