@@ -135,3 +135,5 @@ figure.xs{max-width:380px}.con figure img{cursor:zoom-in}
 @media(max-width:700px){.op{grid-template-columns:minmax(0,1fr)}.op dt{padding-right:0}}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;align-items:start}.duo figure{margin-top:14px;max-width:none}
 .pp .st{margin:14px 0 0;padding:0}.pp .st h3,.pp .st p{padding-left:0;padding-right:0}.pp .st h3{padding-top:0}
+
+.vdo h2 small{font-size:14px;font-weight:700;color:var(--soft);margin-left:6px}.vdo figure{max-width:none;margin:0}.vdo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#1c2a4e}

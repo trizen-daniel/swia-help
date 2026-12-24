@@ -210,4 +210,6 @@ function route(){const h=location.hash.slice(1),el=document.getElementById(h),v=
 addEventListener('hashchange',route);route();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>['q1','q2','q3'].map(i=>$('#'+i).value));hot?.ready?.(d=>{if(Array.isArray(d)){['q1','q2','q3'].forEach((i,n)=>$('#'+i).value=d[n]||'');terms()}});
 
+addEventListener('hashchange',()=>$$('video').forEach(v=>{if(!v.paused&&!v.offsetParent)v.pause()}));
+
 }
